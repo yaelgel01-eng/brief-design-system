@@ -5,10 +5,32 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Seam } from "@/components/ui/seam"
+import { Stepper } from "@/components/ui/stepper"
 import { TopBar } from "@/components/ui/top-bar"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 type Step = "1" | "2" | "3"
+
+/** One component per section: "Hebrew name · component name", one plain line, then a live demo. */
+function DemoSection({
+  title,
+  description,
+  children,
+}: {
+  title: string
+  description: string
+  children: React.ReactNode
+}) {
+  return (
+    <section className="flex flex-col gap-4 border-t border-border pt-6">
+      <div className="flex flex-col gap-1">
+        <h2 className="text-heading-md text-foreground">{title}</h2>
+        <p className="text-body-md text-foreground">{description}</p>
+      </div>
+      {children}
+    </section>
+  )
+}
 
 export default function ShowcasePage() {
   const [ready, setReady] = React.useState(true)
@@ -19,50 +41,34 @@ export default function ShowcasePage() {
   const back = () => setStep((s) => (s === "1" ? "1" : (String(Number(s) - 1) as Step)))
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-col gap-6 p-6">
-      <header className="flex items-center justify-between gap-4">
-        <h1 className="text-heading-lg">Showcase</h1>
-        <ThemeToggle />
+    // One centered phone-width column, like the app: 360px frame, 16px side padding
+    <main className="mx-auto flex w-full max-w-90 flex-col gap-6 overflow-clip px-4 py-8">
+      <header className="flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-4">
+          <h1 className="text-heading-lg text-foreground">Showcase</h1>
+          <ThemeToggle />
+        </div>
+        <p className="text-body-md text-foreground">
+          הקומפוננטות של פרויקט לפי בריף, כמו בפיגמה. העבירו עכבר, לחצו, או עברו עם Tab.
+        </p>
       </header>
 
-      <p className="text-body-sm text-muted-foreground">
-        העבירו עכבר, לחצו, או עברו עם Tab כדי לראות את הקומפוננטות מגיבות.
-      </p>
-
-      {/* top-bar + Stepper + seam + Card: "לפתוח" moves to the next step, the back arrow goes back */}
-      <section className="flex flex-col gap-4 overflow-clip rounded-lg bg-background py-4">
-        <TopBar current={step} onBack={back} />
-        <Seam />
-        <div className="px-4">
-          <Card
-            title="מיתוג למוזיאון האור"
-            body="זהות חזותית חדשה למוזיאון לאמנות אור."
-            onAction={next}
-          />
-        </div>
-      </section>
-
-      {/* Button: a slice of a real screen */}
-      <section className="flex flex-col gap-4 rounded-lg border border-border bg-card p-5 text-card-foreground">
-        <div className="flex flex-col gap-1">
-          <h2 className="text-heading-md">הבריף מוכן</h2>
-          <p className="text-body-md text-muted-foreground">
-            אפשר להמשיך לבחירת כיוון, או לשמור לאחר כך.
-          </p>
-        </div>
-
-        <label className="flex items-center gap-2 text-body-sm text-muted-foreground">
+      <DemoSection
+        title="כפתור · Button"
+        description="מפעיל פעולה. הראשי לבן עם עיגול חץ, ולידו כפתור משני וקישור."
+      >
+        <label className="flex items-center gap-2 text-body-md text-foreground">
           <input
             type="checkbox"
             checked={ready}
             onChange={(e) => setReady(e.target.checked)}
-            className="size-4 accent-foreground"
+            className="size-4 shrink-0 accent-foreground"
           />
           הבריף מלא (כשלא מסומן, הכפתור הראשי נעול)
         </label>
 
-        {/* Side by side = same size (default), like the bottom bar in the app */}
-        <div className="flex flex-wrap items-center gap-3">
+        {/* Side by side = same size, like the bottom bar in the app */}
+        <div className="flex items-center gap-3">
           <Button label="להמשיך" disabled={!ready} />
           <Button
             variant="secondary"
@@ -72,20 +78,56 @@ export default function ShowcasePage() {
           />
         </div>
 
-        <Button variant="ghost" size="sm" label="לראות את הבריף המלא" className="self-start" />
-      </section>
+        <Button variant="ghost" size="sm" showIcon={false} label="לראות את הבריף המלא" className="self-start" />
 
-      {/* Sizes: sm · default · lg, shown on their own, not inside a card */}
-      <section className="flex flex-col gap-3">
-        <h2 className="text-label-md text-muted-foreground">גדלים: sm · default · lg</h2>
-        <div className="flex flex-wrap items-center gap-3">
-          <Button size="sm" label="sm" />
-          <Button size="default" label="default" />
-          <Button size="lg" label="lg" />
+        <div className="flex flex-col gap-2">
+          <h3 className="text-label-md text-foreground">גדלים</h3>
+          {/* Stacked: the three sizes side by side are wider than the 328px column */}
+          <div className="flex flex-col items-start gap-2">
+            <Button size="sm" label="sm" />
+            <Button size="default" label="default" />
+            <Button size="lg" label="lg" />
+          </div>
         </div>
-      </section>
+      </DemoSection>
 
-      <Link href="/project" className="text-label-link text-foreground underline">
+      <DemoSection
+        title="שורה עליונה · top-bar"
+        description="השורה בראש כל מסך: חזרה, השלבים של הפרויקט, והסימן של Claude. החץ מחזיר שלב אחורה."
+      >
+        <TopBar current={step} onBack={back} className="px-0" />
+      </DemoSection>
+
+      <DemoSection
+        title="שורת שלבים · Stepper"
+        description="מראה באיזה שלב הפרויקט נמצא: בריף, השראות או החלטה."
+      >
+        <Stepper current={step} className="self-start" />
+      </DemoSection>
+
+      <DemoSection
+        title="קו התלישה · seam"
+        description="מפריד בין ראש המסך לתוכן, כמו דף שנתלש מפנקס."
+      >
+        {/* Clipped like the screen frame, so the notches show as half circles */}
+        <div className="overflow-clip">
+          <Seam />
+        </div>
+      </DemoSection>
+
+      <DemoSection
+        title="כרטיס · Card"
+        description="מציג פריט אחד, למשל דרישה מהבריף. ״לפתוח״ מעביר לשלב הבא."
+      >
+        <Card
+          title="מיתוג למוזיאון האור"
+          body="זהות חזותית חדשה למוזיאון לאמנות אור."
+          onAction={next}
+        />
+        <Card title="שפה צעירה ונועזת" showBody={false} showAction={false} />
+      </DemoSection>
+
+      <Link href="/project" className="self-start text-label-link text-foreground underline">
         למסך בית הפרויקט
       </Link>
     </main>
