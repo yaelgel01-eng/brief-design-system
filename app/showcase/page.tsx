@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Seam } from "@/components/ui/seam"
@@ -83,6 +84,10 @@ export default function ShowcasePage() {
           <Button size="lg" label="lg" />
         </div>
       </section>
+
+      <Link href="/project" className="text-label-link text-foreground underline">
+        למסך בית הפרויקט
+      </Link>
     </main>
   )
 }
