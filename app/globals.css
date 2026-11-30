@@ -46,11 +46,12 @@
   --color-ai-foreground: var(--ai-foreground);
   --color-claude: var(--claude);
 
-  /* Primitives that Figma binds directly in Button states
-     (pressed = neutral/200, destructive hover = red/500, destructive pressed = red/400) */
-  --color-neutral-200: var(--neutral-200);
-  --color-red-500: var(--red-500);
-  --color-red-400: var(--red-400);
+  /* Interaction states (Semantic, Light/Dark) */
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-accent-pressed: var(--accent-pressed);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-pressed: var(--destructive-pressed);
 
   /* Radius: Figma radius/sm 8, radius/md 12, radius/lg 20 (= --radius), radius/full 999 */
   --radius-sm: 8px;
@@ -62,8 +63,8 @@
   --radius-4xl: calc(var(--radius) * 2.6);
   --radius-full: 999px;
 
-  /* Effect: Figma drop shadow  x 0 · y space/1 (4) · blur space/4 ÷ 2 (8) · color shadow-soft */
-  --drop-shadow-soft: 0 4px 8px var(--shadow-soft);
+  /* Effect: Figma drop shadow  x 0 · y space/1 (4) · blur space/4 ÷ 2 (8) · color = Semantic shadow */
+  --drop-shadow-soft: 0 4px 8px var(--shadow);
 
   /* Text styles from Figma (Rubik) */
   --text-heading-xl: 30px;
@@ -109,7 +110,8 @@
   --wine-400: #E07F8C;
   --wine-700: #7A0E1C;
   --orange-500: #D97757;
-  --shadow-soft: #00000014;
+  --shadow-soft: #00000014; /* shadow/soft · black 8% */
+  --shadow-strong: #00000066; /* shadow/strong · black 40% */
 
   /* Semantic · Light (Figma collection "Semantic", mode Light) */
   --background: var(--neutral-100);
@@ -134,6 +136,12 @@
   --ai: var(--wine-700);
   --ai-foreground: var(--neutral-0);
   --claude: var(--orange-500);
+  --primary-hover: var(--neutral-50);
+  --primary-pressed: var(--neutral-200);
+  --accent-pressed: var(--neutral-200);
+  --destructive-hover: var(--red-500);
+  --destructive-pressed: var(--wine-700);
+  --shadow: var(--shadow-soft);
   --radius: 20px;
 
   /* shadcn defaults (not in Figma, unused by Button) */
@@ -176,6 +184,12 @@
   --ai: var(--wine-400);
   --ai-foreground: var(--neutral-950);
   --claude: var(--orange-500);
+  --primary-hover: var(--neutral-200);
+  --primary-pressed: var(--neutral-300);
+  --accent-pressed: var(--neutral-700);
+  --destructive-hover: var(--red-600);
+  --destructive-pressed: var(--wine-700);
+  --shadow: var(--shadow-strong);
 
   /* shadcn defaults (not in Figma, unused by Button) */
   --chart-1: oklch(0.87 0 0);

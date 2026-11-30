@@ -21,16 +21,16 @@ const buttonVariants = cva(
       variant: {
         // White primary with a black arrow circle, label centered
         default:
-          "border border-border bg-primary text-primary-foreground drop-shadow-soft hover:bg-accent active:bg-neutral-200 active:drop-shadow-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:bg-muted disabled:text-muted-foreground disabled:drop-shadow-none",
+          "border border-border bg-primary text-primary-foreground drop-shadow-soft hover:bg-primary-hover active:bg-primary-pressed active:drop-shadow-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:bg-muted disabled:text-muted-foreground disabled:drop-shadow-none",
         secondary:
-          "border border-border bg-secondary text-secondary-foreground drop-shadow-soft hover:bg-accent active:bg-neutral-200 active:drop-shadow-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:bg-muted disabled:text-muted-foreground disabled:drop-shadow-none",
+          "border border-border bg-secondary text-secondary-foreground drop-shadow-soft hover:bg-accent active:bg-accent-pressed active:drop-shadow-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:bg-muted disabled:text-muted-foreground disabled:drop-shadow-none",
         outline:
-          "border border-input bg-background text-foreground hover:bg-accent active:bg-neutral-200 focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:border-border disabled:bg-muted disabled:text-muted-foreground",
+          "border border-input bg-background text-foreground hover:bg-accent active:bg-accent-pressed focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:border-border disabled:bg-muted disabled:text-muted-foreground",
         // Link with an underline
         ghost:
-          "text-foreground underline hover:bg-accent active:bg-neutral-200 focus-visible:ring-2 focus-visible:ring-ring disabled:text-muted-foreground",
+          "text-foreground underline hover:bg-accent active:bg-accent-pressed focus-visible:ring-2 focus-visible:ring-ring disabled:text-muted-foreground",
         destructive:
-          "bg-destructive text-destructive-foreground hover:bg-red-500 active:bg-red-400 focus-visible:ring-2 focus-visible:ring-ring disabled:bg-muted disabled:text-muted-foreground",
+          "bg-destructive text-destructive-foreground hover:bg-destructive-hover active:bg-destructive-pressed focus-visible:ring-2 focus-visible:ring-ring disabled:bg-muted disabled:text-muted-foreground",
       },
       size: {
         sm: "gap-2 px-4 py-2 text-label-md",
