@@ -44,9 +44,14 @@ export default function TokensPage() {
         ))}
       </ul>
 
-      <Link href="/showcase" className="text-label-link text-foreground underline">
-        ל־Showcase של הכפתור
-      </Link>
+      <div className="flex flex-col gap-2">
+        <Link href="/showcase" className="text-label-link text-foreground underline">
+          ל־Showcase של הקומפוננטות
+        </Link>
+        <Link href="/project" className="text-label-link text-foreground underline">
+          למסך בית הפרויקט
+        </Link>
+      </div>
     </main>
   )
 }
