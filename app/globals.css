@@ -113,6 +113,11 @@
   --shadow-soft: #00000014; /* shadow/soft · black 8% */
   --shadow-strong: #00000066; /* shadow/strong · black 40% */
 
+  /* Stroke widths (Figma stroke/default, stroke/focus, stroke/selected) */
+  --stroke-default: 1px;
+  --stroke-focus: 2px;
+  --stroke-selected: 1.5px;
+
   /* Semantic · Light (Figma collection "Semantic", mode Light) */
   --background: var(--neutral-100);
   --foreground: var(--neutral-950);

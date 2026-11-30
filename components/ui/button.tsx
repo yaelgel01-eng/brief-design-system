@@ -51,12 +51,14 @@ const buttonVariants = cva(
   }
 )
 
-// Arrow circle of the default variant: 20 / 28 / 32 px, icon 14.4 / 16.8 / 19.2 px
+// Arrow circle of the default variant: 20 / 28 / 32 px, icon 14.4 / 16.8 / 19.2 px.
+// Written as fractions of the circle (14.4/20 = 18/25, 16.8/28 = 19.2/32 = 3/5),
+// because Tailwind has no size-3.6 / size-4.2 / size-4.8.
 const circleSize = { sm: "size-5", default: "size-7", lg: "size-8" } as const
 const circleIconSize = {
-  sm: "[&_svg]:size-3.6",
-  default: "[&_svg]:size-4.2",
-  lg: "[&_svg]:size-4.8",
+  sm: "[&_svg]:size-18/25",
+  default: "[&_svg]:size-3/5",
+  lg: "[&_svg]:size-3/5",
 } as const
 
 type ButtonProps = Omit<React.ComponentProps<"button">, "children"> &
