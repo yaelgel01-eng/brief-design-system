@@ -1,7 +1,6 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { CheckIcon } from "@/components/icons/check"
 
 /**
  * Stepper — Figma component set 1699:180 (page "Components").
@@ -39,12 +38,8 @@ function Stepper({ current = "1", className, ...props }: StepperProps) {
             aria-current={status === "current" ? "step" : undefined}
             className="flex items-center gap-1 whitespace-nowrap"
           >
-            {status === "done" ? (
-              // "סימן · הושלם": 14.4px check icon in a 22px slot (14.4/22 = 36/55)
-              <span className="flex size-5.5 items-center justify-center text-foreground [&_svg]:size-36/55">
-                <CheckIcon />
-              </span>
-            ) : (
+            {/* A done step shows only its word (no check, no number) */}
+            {status !== "done" && (
               // "מספר": the step number in a 22px circle
               <span
                 className={cn(
