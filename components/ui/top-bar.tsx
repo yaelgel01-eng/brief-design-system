@@ -25,33 +25,40 @@ function TopBar({ showClaude = true, current = "2", onBack, className, ...props 
   return (
     <header
       data-slot="top-bar"
-      className={cn("flex w-full items-center justify-between px-4", className)}
+      className={cn("flex w-full items-center px-4", className)}
       {...props}
     >
+      {/* The two side slots are equal-width (flex-1), so the Stepper pill is
+          always exactly in the middle, like Figma (pill center x = 180). */}
+
       {/* back (44) — on the right in RTL */}
-      <button
-        type="button"
-        aria-label="חזרה"
-        onClick={onBack}
-        className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-foreground outline-none focus-visible:ring-(length:--stroke-focus) focus-visible:ring-ring [&_svg]:size-6"
-      >
-        <ChevronBackIcon />
-      </button>
+      <div className="flex flex-1 justify-start">
+        <button
+          type="button"
+          aria-label="חזרה"
+          onClick={onBack}
+          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-foreground outline-none focus-visible:ring-(length:--stroke-focus) focus-visible:ring-ring [&_svg]:block [&_svg]:size-6"
+        >
+          <ChevronBackIcon />
+        </button>
+      </div>
 
       <Stepper current={current} className="shrink-0" />
 
       {/* claude (44) — on the left in RTL */}
-      <span className="flex size-11 shrink-0 items-center justify-center">
-        {showClaude && (
-          <span
-            aria-label="Claude"
-            role="img"
-            className="flex size-8 items-center justify-center rounded-full border border-(length:--stroke-default) border-border bg-card text-claude [&_svg]:size-4.5"
-          >
-            <ClaudeIcon />
-          </span>
-        )}
-      </span>
+      <div className="flex flex-1 justify-end">
+        <span className="flex size-11 shrink-0 items-center justify-center">
+          {showClaude && (
+            <span
+              aria-label="Claude"
+              role="img"
+              className="flex size-8 items-center justify-center rounded-full border border-(length:--stroke-default) border-border bg-card text-claude [&_svg]:block [&_svg]:size-4.5"
+            >
+              <ClaudeIcon />
+            </span>
+          )}
+        </span>
+      </div>
     </header>
   )
 }
