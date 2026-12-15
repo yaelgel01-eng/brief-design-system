@@ -21,26 +21,26 @@ const buttonVariants = cva(
       variant: {
         // White primary with a black arrow circle, label centered
         default:
-          "border border-border bg-primary text-primary-foreground drop-shadow-soft hover:bg-primary-hover active:bg-primary-pressed active:drop-shadow-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:bg-muted disabled:text-muted-foreground disabled:drop-shadow-none",
+          "border border-border bg-primary text-primary-foreground drop-shadow-soft hover:bg-primary-hover active:bg-primary-pressed active:drop-shadow-none focus-visible:border-(length:--stroke-focus) focus-visible:border-ring disabled:bg-muted disabled:text-muted-foreground disabled:drop-shadow-none",
         secondary:
-          "border border-border bg-secondary text-secondary-foreground drop-shadow-soft hover:bg-accent active:bg-accent-pressed active:drop-shadow-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:bg-muted disabled:text-muted-foreground disabled:drop-shadow-none",
+          "border border-border bg-secondary text-secondary-foreground drop-shadow-soft hover:bg-accent active:bg-accent-pressed active:drop-shadow-none focus-visible:border-(length:--stroke-focus) focus-visible:border-ring disabled:bg-muted disabled:text-muted-foreground disabled:drop-shadow-none",
         outline:
-          "border border-input bg-background text-foreground hover:bg-accent active:bg-accent-pressed focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:border-border disabled:bg-muted disabled:text-muted-foreground",
+          "border border-input bg-background text-foreground hover:bg-accent active:bg-accent-pressed focus-visible:border-(length:--stroke-focus) focus-visible:border-ring disabled:border-border disabled:bg-muted disabled:text-muted-foreground",
         // Link with an underline
         ghost:
-          "text-foreground underline hover:bg-accent active:bg-accent-pressed focus-visible:ring-2 focus-visible:ring-ring disabled:text-muted-foreground",
+          "text-foreground underline hover:bg-accent active:bg-accent-pressed focus-visible:border-(length:--stroke-focus) focus-visible:border-ring disabled:text-muted-foreground",
         destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive-hover active:bg-destructive-pressed focus-visible:ring-2 focus-visible:ring-ring disabled:bg-muted disabled:text-muted-foreground",
+          "bg-destructive text-destructive-foreground hover:bg-destructive-hover active:bg-destructive-pressed focus-visible:border-(length:--stroke-focus) focus-visible:border-ring disabled:bg-muted disabled:text-muted-foreground",
       },
       size: {
-        sm: "gap-2 px-4 py-2 text-label-md",
-        default: "gap-3 px-5 py-3 text-label-md",
-        lg: "gap-3 px-6 py-3 text-heading-md",
+        sm: "h-10 gap-2 px-4 text-label-md",
+        default: "h-11.5 gap-3 px-5 text-label-md",
+        lg: "h-12.5 gap-3 px-6 text-heading-md",
       },
     },
     compoundVariants: [
-      // The default (primary) button keeps space/2 padding on every side
-      { variant: "default", className: "p-2" },
+      // The default (primary) button keeps space/2 padding on the sides
+      { variant: "default", className: "px-2" },
       // In Figma, ghost lg keeps the label/md text style
       { variant: "ghost", size: "lg", className: "text-label-md" },
     ],
@@ -105,7 +105,7 @@ function Button({
             <span
               aria-hidden="true"
               className={cn(
-                "flex shrink-0 items-center justify-center rounded-full bg-primary-foreground text-primary group-disabled/button:bg-muted-foreground group-disabled/button:text-muted",
+                "flex shrink-0 items-center justify-center rounded-full border-(length:--stroke-selected) border-current",
                 circleSize[s],
                 circleIconSize[s]
               )}
