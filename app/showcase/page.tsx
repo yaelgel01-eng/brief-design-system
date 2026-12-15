@@ -9,6 +9,7 @@ import { Stepper } from "@/components/ui/stepper"
 import { TopBar } from "@/components/ui/top-bar"
 import { TopBarAction } from "@/components/ui/top-bar-action"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { PhoneFrame } from "@/components/phone-frame"
 
 type Step = "1" | "2" | "3"
 
@@ -42,7 +43,9 @@ export default function ShowcasePage() {
   const back = () => setStep((s) => (s === "1" ? "1" : (String(Number(s) - 1) as Step)))
 
   return (
-    // One centered phone-width column, like the app: 360px frame, 16px side padding
+    // One centered phone-width column, like the app: 360px frame, 16px side padding.
+    // On wide screens PhoneFrame shows it inside a phone-like card.
+    <PhoneFrame>
     <main className="mx-auto flex w-full max-w-90 flex-col gap-6 overflow-clip px-4 py-8">
       <header className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-4">
@@ -79,7 +82,8 @@ export default function ShowcasePage() {
           />
         </div>
 
-        <Button variant="ghost" size="sm" showIcon={false} label="לראות את הבריף המלא" className="self-start" />
+        {/* -ms-4 cancels the ghost button's own 16px side padding, so its text lines up with the column edge */}
+        <Button variant="ghost" size="sm" showIcon={false} label="לראות את הבריף המלא" className="-ms-4 self-start" />
 
         <div className="flex flex-col gap-2">
           <h3 className="text-label-md text-foreground">גדלים</h3>
@@ -119,7 +123,7 @@ export default function ShowcasePage() {
         title="שורת שלבים · Stepper"
         description="מראה באיזה שלב הפרויקט נמצא: בריף, השראות או החלטה."
       >
-        <Stepper current={step} className="self-center" />
+        <Stepper current={step} className="self-start" />
       </DemoSection>
 
       <DemoSection
@@ -148,5 +152,6 @@ export default function ShowcasePage() {
         למסך בית הפרויקט
       </Link>
     </main>
+    </PhoneFrame>
   )
 }
