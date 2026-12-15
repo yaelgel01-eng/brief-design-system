@@ -9,6 +9,7 @@ import { Stepper } from "@/components/ui/stepper"
 import { TopBar } from "@/components/ui/top-bar"
 import { TopBarAction } from "@/components/ui/top-bar-action"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { PhoneFrame } from "@/components/phone-frame"
 
 type Step = "1" | "2" | "3"
 
@@ -42,7 +43,9 @@ export default function ShowcasePage() {
   const back = () => setStep((s) => (s === "1" ? "1" : (String(Number(s) - 1) as Step)))
 
   return (
-    // One centered phone-width column, like the app: 360px frame, 16px side padding
+    // One centered phone-width column, like the app: 360px frame, 16px side padding.
+    // On wide screens PhoneFrame shows it inside a phone-like card.
+    <PhoneFrame>
     <main className="mx-auto flex w-full max-w-90 flex-col gap-6 overflow-clip px-4 py-8">
       <header className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-4">
@@ -149,5 +152,6 @@ export default function ShowcasePage() {
         למסך בית הפרויקט
       </Link>
     </main>
+    </PhoneFrame>
   )
 }
