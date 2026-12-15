@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Seam } from "@/components/ui/seam"
 import { TopBar } from "@/components/ui/top-bar"
+import { PhoneFrame } from "@/components/phone-frame"
 
 /**
  * Screen: "בית הפרויקט · מיתוג למוזיאון האור" — Figma 1707:73 (Dark copy 1707:217),
@@ -24,8 +25,10 @@ export default function ProjectHomePage() {
   const router = useRouter()
 
   return (
-    // The 360px screen frame. overflow-clip hides the outer half of the seam notches.
-    <main className="mx-auto flex min-h-dvh w-full max-w-90 flex-col overflow-clip bg-background pt-8">
+    // The 360px screen. overflow-clip hides the outer half of the seam notches.
+    // On wide screens PhoneFrame shows it inside a phone-like card, 800px high like the Figma frame.
+    <PhoneFrame>
+    <main className="mx-auto flex min-h-dvh w-full max-w-90 flex-col overflow-clip bg-background pt-8 sm:min-h-200">
       {/* Back has no target in this sample, so it does nothing */}
       <TopBar current="2" />
 
@@ -76,5 +79,6 @@ export default function ProjectHomePage() {
         <Button variant="ghost" showIcon={false} label="למצוא עוד השראות" />
       </div>
     </main>
+    </PhoneFrame>
   )
 }
