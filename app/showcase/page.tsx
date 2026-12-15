@@ -79,7 +79,8 @@ export default function ShowcasePage() {
           />
         </div>
 
-        <Button variant="ghost" size="sm" showIcon={false} label="לראות את הבריף המלא" className="self-start" />
+        {/* -ms-4 cancels the ghost button's own 16px side padding, so its text lines up with the column edge */}
+        <Button variant="ghost" size="sm" showIcon={false} label="לראות את הבריף המלא" className="-ms-4 self-start" />
 
         <div className="flex flex-col gap-2">
           <h3 className="text-label-md text-foreground">גדלים</h3>
@@ -119,7 +120,7 @@ export default function ShowcasePage() {
         title="שורת שלבים · Stepper"
         description="מראה באיזה שלב הפרויקט נמצא: בריף, השראות או החלטה."
       >
-        <Stepper current={step} className="self-center" />
+        <Stepper current={step} className="self-start" />
       </DemoSection>
 
       <DemoSection
