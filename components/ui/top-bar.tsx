@@ -1,63 +1,67 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { ChevronBackIcon } from "@/components/icons/chevron-back"
 import { ClaudeIcon } from "@/components/icons/claude"
 import { Stepper, type StepperProps } from "@/components/ui/stepper"
+import { TopBarAction, type TopBarActionType } from "@/components/ui/top-bar-action"
 
 /**
  * top-bar — Figma component 1713:231 (page "Components").
- * "השורה העליונה: חזרה מימין, שלבים במרכז, עיגול Claude משמאל."
+ * "שורה עליונה: 3 מקומות קבועים. ימין: חזרה / סגירה / ביטול / ריק.
+ *  מרכז: פס השלבים, תמיד באמצע (x=180). שמאל: עיגול Claude או מקום ריק בגודל 44."
  *
- * Figma Boolean `showClaude`        -> prop `showClaude`
- * Nested Stepper instance (current) -> prop `current` (screens override it in Figma)
- * "back (44)" button                -> prop `onBack`
+ * Figma Boolean `showClaude`           -> prop `showClaude`
+ * Nested Stepper instance (`current`)  -> prop `current`
+ * Nested top-bar-action (`type`)       -> prop `action`, its click -> `onAction`
  */
 type TopBarProps = React.ComponentProps<"header"> & {
   /** Figma Boolean property `showClaude` */
   showClaude?: boolean
   /** The `current` of the nested Stepper */
   current?: StepperProps["current"]
-  onBack?: () => void
+  /** The `type` of the nested top-bar-action (right slot) */
+  action?: TopBarActionType
+  onAction?: () => void
 }
 
-function TopBar({ showClaude = true, current = "2", onBack, className, ...props }: TopBarProps) {
+function TopBar({
+  showClaude = true,
+  current = "2",
+  action = "back",
+  onAction,
+  className,
+  ...props
+}: TopBarProps) {
   return (
     <header
       data-slot="top-bar"
       className={cn("flex w-full items-center px-4", className)}
       {...props}
     >
-      {/* The two side slots are equal-width (flex-1), so the Stepper pill is
-          always exactly in the middle, like Figma (pill center x = 180). */}
+      {/* Three fixed slots. The two side slots are equal-width (flex-1),
+          so the Stepper pill is always exactly in the middle (x = 180 in Figma). */}
 
-      {/* back (44) — on the right in RTL */}
+      {/* Right (RTL start): top-bar-action, 44 */}
       <div className="flex flex-1 justify-start">
-        <button
-          type="button"
-          aria-label="חזרה"
-          onClick={onBack}
-          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-foreground outline-none focus-visible:ring-(length:--stroke-focus) focus-visible:ring-ring [&_svg]:block [&_svg]:size-6"
-        >
-          <ChevronBackIcon />
-        </button>
+        <TopBarAction type={action} onClick={onAction} />
       </div>
 
+      {/* Center: Stepper */}
       <Stepper current={current} className="shrink-0" />
 
-      {/* claude (44) — on the left in RTL */}
+      {/* Left (RTL end): the Claude mark, 44, raised on the background, no border */}
       <div className="flex flex-1 justify-end">
-        <span className="flex size-11 shrink-0 items-center justify-center">
-          {showClaude && (
-            <span
-              aria-label="Claude"
-              role="img"
-              className="flex size-8 items-center justify-center rounded-full border border-(length:--stroke-default) border-border bg-card text-claude [&_svg]:block [&_svg]:size-4.5"
-            >
-              <ClaudeIcon />
-            </span>
-          )}
-        </span>
+        {showClaude ? (
+          <span
+            aria-label="Claude"
+            role="img"
+            className="flex size-11 shrink-0 items-center justify-center rounded-full bg-background text-claude shadow-raise [&_svg]:block [&_svg]:size-4.5"
+          >
+            <ClaudeIcon />
+          </span>
+        ) : (
+          <span aria-hidden="true" className="block size-11 shrink-0" />
+        )}
       </div>
     </header>
   )
