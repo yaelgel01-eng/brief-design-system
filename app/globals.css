@@ -65,6 +65,12 @@
 
   /* Effect: Figma drop shadow  x 0 · y space/1 (4) · blur space/4 ÷ 2 (8) · color = Semantic shadow */
   --drop-shadow-soft: 0 4px 8px var(--shadow);
+  /* Effect: raised surface (Claude mark) — Figma: 3 4 9 raise-shadow + -3 -3 8 raise-highlight */
+  --shadow-raise: 3px 4px 9px 0 var(--raise-shadow), -3px -3px 8px 0 var(--raise-highlight);
+  /* Effect: notch inner edge (seam) — Figma: inset 0 -1 1 raise-highlight */
+  --inset-shadow-raise: inset 0 -1px 1px 0 var(--raise-highlight);
+  /* Effect: highlight under each dash (seam) — Figma: drop shadow 0 1 0 raise-highlight */
+  --drop-shadow-raise: 0 1px 0 var(--raise-highlight);
 
   /* Text styles from Figma (Rubik) */
   --text-heading-xl: 30px;
@@ -157,6 +163,8 @@
   --destructive-hover: var(--red-500);
   --destructive-pressed: var(--wine-700);
   --shadow: var(--shadow-soft);
+  --raise-highlight: #FFFFFF8C; /* white 55% */
+  --raise-shadow: #80786E29; /* #80786E at 16% */
   --radius: 20px;
 
   /* shadcn defaults (not in Figma, unused by Button) */
@@ -205,6 +213,8 @@
   --destructive-hover: var(--red-600);
   --destructive-pressed: var(--wine-700);
   --shadow: var(--shadow-strong);
+  --raise-highlight: #FFFFFF14; /* white 8% */
+  --raise-shadow: #00000066; /* black 40% */
 
   /* shadcn defaults (not in Figma, unused by Button) */
   --chart-1: oklch(0.87 0 0);
