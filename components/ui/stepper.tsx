@@ -23,7 +23,8 @@ function Stepper({ current = "1", className, ...props }: StepperProps) {
       data-slot="stepper"
       aria-label="שלבי הפרויקט"
       className={cn(
-        "flex items-center gap-1 rounded-full border border-(length:--stroke-default) border-border bg-card p-2 drop-shadow-soft",
+        // Fixed-size pill like Figma: 216 × 44, content centered, padding 8, gaps 4
+        "flex h-11 w-54 items-center justify-center gap-1 rounded-full border border-(length:--stroke-default) border-border bg-card p-2 drop-shadow-soft",
         className
       )}
       {...props}

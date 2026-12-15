@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card"
 import { Seam } from "@/components/ui/seam"
 import { Stepper } from "@/components/ui/stepper"
 import { TopBar } from "@/components/ui/top-bar"
+import { TopBarAction } from "@/components/ui/top-bar-action"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 type Step = "1" | "2" | "3"
@@ -95,14 +96,30 @@ export default function ShowcasePage() {
         title="שורה עליונה · top-bar"
         description="השורה בראש כל מסך: חזרה, השלבים של הפרויקט, והסימן של Claude. החץ מחזיר שלב אחורה."
       >
-        <TopBar current={step} onBack={back} className="px-0" />
+        <TopBar current={step} action="back" onAction={back} className="px-0" />
+      </DemoSection>
+
+      <DemoSection
+        title="פעולה בשורה העליונה · top-bar-action"
+        description="המקום הימני בשורה העליונה: חזרה, סגירה, ביטול, או מקום ריק כדי שהשלבים לא יזוזו."
+      >
+        <div className="flex items-start gap-6">
+          {(["back", "close", "cancel", "none"] as const).map((type) => (
+            <div key={type} className="flex flex-col items-center gap-1">
+              <span className="flex size-11 items-center justify-center rounded-full border border-dashed border-border">
+                <TopBarAction type={type} />
+              </span>
+              <span className="text-body-sm text-muted-foreground">{type}</span>
+            </div>
+          ))}
+        </div>
       </DemoSection>
 
       <DemoSection
         title="שורת שלבים · Stepper"
         description="מראה באיזה שלב הפרויקט נמצא: בריף, השראות או החלטה."
       >
-        <Stepper current={step} className="self-start" />
+        <Stepper current={step} className="self-center" />
       </DemoSection>
 
       <DemoSection

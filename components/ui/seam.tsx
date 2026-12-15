@@ -18,11 +18,11 @@ function Seam({ className, ...props }: React.ComponentProps<"div">) {
       className={cn("relative flex h-6 w-full items-center px-5", className)}
       {...props}
     >
-      {/* dash-line */}
-      <span className="h-0 flex-1 border-t-(length:--stroke-focus) border-dashed border-muted-foreground" />
-      {/* notch-right / notch-left */}
-      <span className="absolute top-0 -right-3 size-6 rounded-full bg-foreground" />
-      <span className="absolute top-0 -left-3 size-6 rounded-full bg-foreground" />
+      {/* dash-line, with a subtle 1px raise-highlight under each dash */}
+      <span className="h-0 flex-1 border-t-(length:--stroke-focus) border-dashed border-muted-foreground drop-shadow-raise" />
+      {/* notch-right / notch-left, with a subtle inner edge (inset raise-highlight) */}
+      <span className="pointer-events-none absolute top-0 -right-3 size-6 rounded-full bg-foreground inset-shadow-raise" />
+      <span className="pointer-events-none absolute top-0 -left-3 size-6 rounded-full bg-foreground inset-shadow-raise" />
     </div>
   )
 }
