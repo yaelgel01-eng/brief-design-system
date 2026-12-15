@@ -10,7 +10,7 @@ import * as React from "react"
  */
 export function PhoneFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div data-slot="phone-frame" className="flex w-full flex-1 justify-center sm:py-10">
+    <div data-slot="phone-frame" className="flex w-full flex-1 items-start justify-center sm:py-10">
       {/* box-content: the 360px stays the screen; the 1px border sits outside it */}
       <div className="w-full sm:box-content sm:w-90 sm:overflow-clip sm:rounded-2xl sm:border-(length:--stroke-default) sm:border-border sm:bg-background sm:drop-shadow-soft">
         {children}
